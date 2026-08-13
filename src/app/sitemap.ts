@@ -1,0 +1,1 @@
+import type { MetadataRoute } from 'next';const base='https://atelier-wood.example.com';export default function sitemap():MetadataRoute.Sitemap{return['','/about','/gallery','/contact'].map(p=>({url:`${base}${p}`,lastModified:new Date('2026-08-13'),changeFrequency:'monthly',priority:p===''?1:.8}))}

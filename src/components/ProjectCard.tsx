@@ -1,0 +1,2 @@
+import Image from 'next/image';import type { Project } from '@/data/projects';
+export default function ProjectCard({project,large=false}:{project:Project;large?:boolean}){return <article className={`project-card ${large?'large':''}`}><Image src={project.image} alt={project.alt} fill sizes={large?'(max-width: 900px) 100vw, 60vw':'(max-width: 900px) 100vw, 35vw'}/><div className="project-label"><span>{project.category} · Residential</span><strong>{project.title}</strong><em>{project.location} · {project.year}</em></div></article>}
