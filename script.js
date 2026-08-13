@@ -1,25 +1,14 @@
-
-document.querySelectorAll('.faq-q').forEach(btn=>{
-  btn.addEventListener('click',()=>{
-    const item=btn.closest('.faq-item');
-    document.querySelectorAll('.faq-item.open').forEach(other=>{
-      if(other!==item) other.classList.remove('open');
-    });
-    item.classList.toggle('open');
-  });
-});
-
-document.querySelectorAll('[data-filter]').forEach(btn=>{
-  btn.addEventListener('click',()=>{
-    document.querySelectorAll('[data-filter]').forEach(b=>b.classList.remove('active'));
-    btn.classList.add('active');
-    const filter=btn.dataset.filter;
-    document.querySelectorAll('.gallery-card').forEach(card=>{
-      card.style.display=(filter==='all'||card.dataset.category===filter)?'block':'none';
-    });
-  });
-});
-
-const menu=document.querySelector('.menu');
-const nav=document.querySelector('.navlinks');
-if(menu) menu.addEventListener('click',()=>nav.classList.toggle('mobile-open'));
+const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=(s,c=document)=>c.querySelector(s);const $$=(s,c=document)=>[...c.querySelectorAll(s)];
+$$('.faq-q').forEach(btn=>btn.addEventListener('click',()=>{const item=btn.closest('.faq-item');$$('.faq-item.open').forEach(o=>{if(o!==item){o.classList.remove('open');$('.faq-q',o)?.setAttribute('aria-expanded','false');$('.faq-q span:last-child',o).textContent='+'}});const open=item.classList.toggle('open');btn.setAttribute('aria-expanded',open);btn.querySelector('span:last-child').textContent=open?'−':'+';}));
+$$('[data-filter]').forEach(btn=>btn.addEventListener('click',()=>{$$('[data-filter]').forEach(b=>b.classList.remove('active'));btn.classList.add('active');const f=btn.dataset.filter;$$('.gallery-card').forEach(card=>card.style.display=(f==='all'||card.dataset.category===f)?'block':'none')}));
+const menu=$('.menu'),panel=$('.mobile-panel');if(menu&&panel)menu.addEventListener('click',()=>{const open=panel.classList.toggle('mobile-open');menu.setAttribute('aria-expanded',open);menu.textContent=open?'Close':'Menu'});$$('.mobile-panel a').forEach(a=>a.addEventListener('click',()=>{panel?.classList.remove('mobile-open');menu&&(menu.textContent='Menu',menu.setAttribute('aria-expanded','false'))}));
+if(!reduceMotion){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in-view')}),{threshold:.15});$$('.reveal').forEach(el=>io.observe(el));addEventListener('scroll',()=>{const y=Math.min(scrollY/900,1);document.documentElement.style.setProperty('--hero-scale',1.02+y*.08);document.documentElement.style.setProperty('--hero-y',`${y*34}px`)},{passive:true})}else{$$('.reveal').forEach(el=>el.classList.add('in-view'))}
+const mats=[['WHITE OAK','Quiet grain. Warm undertones. Chosen for spaces designed to age gracefully.','https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1600&q=82'],['WALNUT','Deep tone, disciplined figure and a quiet weight suited to libraries, walls and furniture-like cabinetry.','https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1600&q=82'],['NATURAL OAK','A lighter architectural base with honest variation, ideal for calm kitchens and built-in storage.','https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1600&q=82'],['BRASS','Used sparingly for touch points, reveals and hardware that warm with use rather than shout.','https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=1600&q=82'],['STONE','Cool mass and veining balanced against millwork precision for durable working surfaces.','https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=1600&q=82'],['NATURAL FINISH','Low-sheen protection that preserves grain, touch and the lived character of real timber.','https://images.unsplash.com/photo-1523413363574-c30aa1c2a516?auto=format&fit=crop&w=1600&q=82']];
+$$('[data-material]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.material;$$('[data-material]').forEach(x=>x.classList.remove('active'));b.classList.add('active');$('#materialName').textContent=mats[i][0];$('#materialDescription').textContent=mats[i][1];$('#materialImage').src=mats[i][2];$('#materialImage').alt=`${mats[i][0]} material detail`;$('#materialIndex').textContent=String(i+1).padStart(2,'0')+' / 06'}));
+const rail=$('.project-rail');if(rail){let down=false,start,sl;rail.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){e.preventDefault();rail.scrollLeft+=e.deltaY}},{passive:false});rail.addEventListener('pointerdown',e=>{down=true;start=e.clientX;sl=rail.scrollLeft;rail.setPointerCapture(e.pointerId)});rail.addEventListener('pointermove',e=>{if(down)rail.scrollLeft=sl-(e.clientX-start)});rail.addEventListener('pointerup',()=>down=false);$('[data-rail="prev"]')?.addEventListener('click',()=>rail.scrollBy({left:-520,behavior:'smooth'}));$('[data-rail="next"]')?.addEventListener('click',()=>rail.scrollBy({left:520,behavior:'smooth'}));}
+const ba=$('.ba'),range=$('.ba input');if(ba&&range)range.addEventListener('input',()=>ba.style.setProperty('--pos',range.value+'%'));
+const stages=[['01 LISTEN','We understand the brief, drawings, site conditions and the details that matter most before a single board is cut.','https://images.unsplash.com/photo-1513467535987-fd81bc7d62f8?auto=format&fit=crop&w=1400&q=82'],['02 PLAN','Materials, dimensions, sequencing and installation requirements are resolved so the work can move cleanly.','https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1400&q=82'],['03 CRAFT','Fabrication happens with measured patience, stable materials and respect for the approved design intent.','https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=1400&q=82'],['04 INSTALL','The final fit is clean, careful and coordinated around the realities of the home.','https://images.unsplash.com/photo-1523413363574-c30aa1c2a516?auto=format&fit=crop&w=1400&q=82']];
+$$('[data-process]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.process;$$('[data-process]').forEach(x=>x.classList.remove('active'));b.classList.add('active');$('#processTitle').textContent=stages[i][0];$('#processText').textContent=stages[i][1];$('#processImage').src=stages[i][2];$('.progress span').style.width=((i+1)*25)+'%'}));
+const cursor=$('.cursor');if(cursor&&matchMedia('(pointer:fine)').matches){document.body.classList.add('cursor-ready');addEventListener('pointermove',e=>{cursor.style.left=e.clientX+'px';cursor.style.top=e.clientY+'px'});$$('.hover-cursor').forEach(el=>{el.addEventListener('mouseenter',()=>{cursor.classList.add('label');cursor.textContent=el.dataset.cursor||'VIEW →'});el.addEventListener('mouseleave',()=>{cursor.classList.remove('label');cursor.textContent=''})})}
+$('.form')?.addEventListener('submit',e=>{e.preventDefault();$('.success')?.classList.add('show');e.target.reset()});
