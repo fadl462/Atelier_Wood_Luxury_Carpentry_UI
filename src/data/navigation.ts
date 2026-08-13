@@ -1,7 +1,8 @@
 export const navigation = [
   { label: 'Home', href: '/' },
   { label: 'About', href: '/about' },
-  { label: 'Gallery', href: '/gallery' },
+  { label: 'Work', href: '/gallery' },
+  { label: 'Process', href: '/#process' },
   { label: 'Contact', href: '/contact' },
 ];
-export const craftLinks = ['Custom Cabinetry', 'Built-ins', 'Millwork', 'Remodeling'];
+export const craftLinks = ['Custom Cabinetry', 'Built-ins', 'Millwork', 'Remodeling', 'Installation'];
